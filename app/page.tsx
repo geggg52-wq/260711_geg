@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Sparkles, Zap, Compass, Gamepad2, ArrowRight } from "lucide-react";
 
 export default function Home() {
@@ -37,19 +38,24 @@ export default function Home() {
 
         {/* Navigation Links */}
         <nav className="hidden md:flex items-center gap-1.5">
-          {["포켓몬 소개", "포켓몬 도감", "모험 시작"].map((menu, idx) => (
-            <a
-              key={menu}
-              href="#"
-              className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
-                idx === 2
-                  ? "bg-pokemon-blue text-white hover:bg-pokemon-blue-dark shadow-md shadow-pokemon-blue/20 hover:shadow-lg hover:shadow-pokemon-blue/30 hover:-translate-y-0.5"
-                  : "text-slate-600 hover:text-pokemon-blue hover:bg-slate-100"
-              }`}
-            >
-              {menu}
-            </a>
-          ))}
+          <a
+            href="#"
+            className="px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 text-slate-600 hover:text-pokemon-blue hover:bg-slate-100"
+          >
+            포켓몬 소개
+          </a>
+          <Link
+            href="/dogam"
+            className="px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 text-slate-600 hover:text-pokemon-blue hover:bg-slate-100"
+          >
+            포켓몬 도감
+          </Link>
+          <a
+            href="#"
+            className="px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 bg-pokemon-blue text-white hover:bg-pokemon-blue-dark shadow-md shadow-pokemon-blue/20 hover:shadow-lg hover:shadow-pokemon-blue/30 hover:-translate-y-0.5"
+          >
+            모험 시작
+          </a>
         </nav>
 
         {/* Mobile Navigation Short Menu */}
